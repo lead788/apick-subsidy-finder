@@ -45,7 +45,8 @@
       "name": "마감일",
       "path": [
         "deadline",
-        "end_date"
+        "end_date",
+        "apply_end"
       ],
       "fmt": "date"
     },
