@@ -1,0 +1,44 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "소상공인 창업"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/subsidy_program": {
+      "programs": [
+        {
+          "title": "소상공인 창업 지원",
+          "organization": "예시 재단",
+          "deadline": "2026-12-31",
+          "summary": "창업 비용 일부 지원",
+          "link": "https://support.example.com/1"
+        }
+      ],
+      "cost": 30
+    }
+  },
+  "expect": {
+    "사업명": "소상공인 창업 지원",
+    "마감일": "2026-12-31"
+  },
+  "expectedRows": [
+    {
+      "입력값": "소상공인 창업",
+      "사업명": "소상공인 창업 지원",
+      "기관": "예시 재단",
+      "마감일": "2026-12-31",
+      "지원 내용": "창업 비용 일부 지원",
+      "링크": "https://support.example.com/1",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/subsidy_program"
+  ],
+  "expectedFirstParams": {
+    "keyword": "소상공인 창업",
+    "limit": "20"
+  }
+}

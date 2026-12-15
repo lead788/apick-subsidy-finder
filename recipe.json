@@ -1,0 +1,75 @@
+{
+  "id": "apick-subsidy-finder",
+  "bin": "subsidy-finder",
+  "title": "지원사업·보조금 찾기",
+  "description": "키워드로 지원사업·보조금 공고를 찾아 기관·마감일·지원 내용을 표로 정리합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "count",
+      "help": "개수",
+      "default": "20"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/subsidy_program",
+      "params": {
+        "keyword": "{input}",
+        "limit": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "사업명",
+      "path": [
+        "title",
+        "name"
+      ],
+      "fmt": "cut:50"
+    },
+    {
+      "name": "기관",
+      "path": [
+        "organization",
+        "agency"
+      ]
+    },
+    {
+      "name": "마감일",
+      "path": [
+        "deadline",
+        "end_date"
+      ],
+      "fmt": "date"
+    },
+    {
+      "name": "지원 내용",
+      "path": [
+        "summary",
+        "description"
+      ],
+      "fmt": "cut:80"
+    },
+    {
+      "name": "링크",
+      "path": [
+        "link",
+        "url"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "programs",
+      "items",
+      "results"
+    ]
+  }
+}
